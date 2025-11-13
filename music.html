@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Library Organizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #3a1c1c, #742a2a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+    h1 { margin-bottom: 20px; }
+    .input-section {
+      background-color: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      margin-bottom: 20px;
+    }
+    input {
+      margin: 5px;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      width: 130px;
+    }
+    button {
+      padding: 8px 12px;
+      border: none;
+      background-color: #ffc107;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background-color: #ffb300; }
+    table {
+      width: 80%;
+      border-collapse: collapse;
+      background: white;
+      color: black;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th { background-color: #742a2a; color: white; }
+  </style>
+</head>
+<body>
+  <h1>🎵 Music Library Organizer</h1>
+  
+  <div class="input-section">
+    <label>Title:</label>
+    <input type="text" id="title" placeholder="Song Title">
+    <label>Artist:</label>
+    <input type="text" id="artist" placeholder="Artist Name">
+    <label>Album:</label>
+    <input type="text" id="album" placeholder="Album">
+    <label>Genre:</label>
+    <input type="text" id="genre" placeholder="Genre">
+    <button onclick="addSong()">Add Song</button>
+    <button onclick="deleteSong()">Delete Song</button>
+  </div>
+
+  <table id="musicTable">
+    <thead>
+      <tr>
+        <th>Title</th><th>Artist</th><th>Album</th><th>Genre</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    function addSong() {
+      const title = document.getElementById("title").value.trim();
+      const artist = document.getElementById("artist").value.trim();
+      const album = document.getElementById("album").value.trim();
+      const genre = document.getElementById("genre").value.trim();
+
+      if (!title || !artist) {
+        alert("Please enter at least Title and Artist!");
+        return;
+      }
+
+      const table = document.getElementById("musicTable").getElementsByTagName("tbody")[0];
+      const newRow = table.insertRow();
+      newRow.insertCell(0).innerText = title;
+      newRow.insertCell(1).innerText = artist;
+      newRow.insertCell(2).innerText = album;
+      newRow.insertCell(3).innerText = genre;
+
+      newRow.onclick = function() {
+        let rows = document.querySelectorAll("#musicTable tr");
+        rows.forEach(row => row.style.backgroundColor = "white");
+        this.style.backgroundColor = "#ffeb3b";
+      };
+
+      document.getElementById("title").value = "";
+      document.getElementById("artist").value = "";
+      document.getElementById("album").value = "";
+      document.getElementById("genre").value = "";
+    }
+
+    function deleteSong() {
+      const table = document.getElementById("musicTable");
+      const rows = table.getElementsByTagName("tr");
+      let deleted = false;
+      for (let i = 1; i < rows.length; i++) {
+        if (rows[i].style.backgroundColor === "rgb(255, 235, 59)") {
+          table.deleteRow(i);
+          deleted = true;
+          break;
+        }
+      }
+      if (!deleted) alert("Please select a song to delete!");
+    }
+  </script>
+</body>
+</html>
